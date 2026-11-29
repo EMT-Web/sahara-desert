@@ -163,6 +163,7 @@ export const guidesQuery = `
     bio,
     languages,
     experience,
+    guestQuote,
     order
   }
 `

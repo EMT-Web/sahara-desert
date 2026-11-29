@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 import CTASection from '@/components/CTASection'
 import Link from 'next/link'
@@ -84,35 +83,11 @@ export default async function GuidesPage() {
       {/* Guides Grid */}
       <section className="pb-20 bg-white">
         <div className="container-site">
-          {guides.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {guides.map((guide) => (
-                <GuideCard key={guide._id} guide={guide} />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {team.map((guide) => (
-                <div key={guide.name} className="card overflow-hidden group">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand-200">
-                    <Image
-                      src={guide.image}
-                      alt={`${guide.name}: ${guide.role}`}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                                      </div>
-                  <div className="p-6">
-                    <h3 className="text-2xl font-serif font-medium text-ink-900 mb-1">{guide.name}</h3>
-                    <p className="text-desert-700 text-sm font-semibold mb-3">{guide.role}</p>
-                    <p className="text-ink-600 text-sm mb-4 leading-relaxed">{guide.bio}</p>
-                    <p className="text-sm text-ink-500"><span className="font-semibold text-ink-700 mr-1">Languages:</span>{guide.languages.join(', ')}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {(guides.length > 0 ? guides : team).map((guide) => (
+              <GuideCard key={guide._id || guide.name} guide={guide} />
+            ))}
+          </div>
         </div>
       </section>
 

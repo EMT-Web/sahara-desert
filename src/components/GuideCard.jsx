@@ -1,53 +1,54 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity'
 
+// Renders a guide from Sanity (`profileImage`) or from the local fallback
+// list in src/data/team.js (`image`, a /public path). Guides without a photo
+// get a monogram tile so new team members can be published before a photo exists.
 export default function GuideCard({ guide }) {
+  const src = guide.profileImage
+    ? urlFor(guide.profileImage).width(600).height(750).url()
+    : guide.image || ''
+  const quote = guide.guestQuote || guide.quote
+
   return (
-    <div className="bg-sand-100 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl smooth-transition group">
-      {guide.profileImage && (
-        <div className="relative h-80 overflow-hidden">
+    <article className="card overflow-hidden group flex flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden bg-sand-200">
+        {src ? (
           <Image
-            src={urlFor(guide.profileImage).width(500).height(600).url()}
-            alt={`${guide.name} - ${guide.role || 'Sahara Desert Guide'}`}
+            src={src}
+            alt={`${guide.name}, ${guide.role || 'Sahara desert guide'}`}
             fill
-            className="object-cover group-hover:scale-110 smooth-transition"
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        </div>
-      )}
-
-      <div className="p-6">
-        <h3 className="text-2xl font-serif font-medium text-ink-900 mb-2">
-          {guide.name}
-        </h3>
-        {guide.role && (
-          <p className="text-desert-600 font-semibold mb-3">
-            {guide.role}
-          </p>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-desert-600 to-night-800">
+            <span className="font-serif text-7xl text-sand-100" aria-hidden="true">{guide.name?.charAt(0)}</span>
+          </div>
         )}
-        {guide.bio && (
-          <p className="text-ink-600 mb-4">
-            {guide.bio}
-          </p>
+      </div>
+
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="text-2xl font-serif font-medium text-ink-900 mb-1">{guide.name}</h3>
+        {guide.role && <p className="text-desert-700 text-sm font-semibold mb-3">{guide.role}</p>}
+        {guide.bio && <p className="text-ink-600 text-sm mb-4 leading-relaxed">{guide.bio}</p>}
+
+        {quote?.text && (
+          <blockquote className="mb-4 border-l-2 border-desert-600 pl-4">
+            <p className="font-serif italic text-ink-800 leading-snug">&ldquo;{quote.text}&rdquo;</p>
+            {quote.author && <footer className="mt-1 text-xs text-ink-500">{quote.author}, Tripadvisor</footer>}
+          </blockquote>
         )}
 
-        <div className="space-y-2 text-sm">
-          {guide.languages && guide.languages.length > 0 && (
-            <div className="flex items-start">
-              <span className="font-semibold text-ink-700 mr-2">Languages:</span>
-              <span className="text-ink-600">{guide.languages.join(', ')}</span>
-            </div>
+        <div className="mt-auto space-y-1 text-sm">
+          {guide.languages?.length > 0 && (
+            <p className="text-ink-500"><span className="font-semibold text-ink-700 mr-1">Languages:</span>{guide.languages.join(', ')}</p>
           )}
           {guide.experience && (
-            <div className="flex items-start">
-              <span className="font-semibold text-ink-700 mr-2">Experience:</span>
-              <span className="text-ink-600">{guide.experience}</span>
-            </div>
+            <p className="text-ink-500"><span className="font-semibold text-ink-700 mr-1">Experience:</span>{guide.experience}</p>
           )}
         </div>
       </div>
-    </div>
+    </article>
   )
 }
