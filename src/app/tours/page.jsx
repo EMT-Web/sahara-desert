@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
-import FilterableTours from '@/components/FilterableTours'
+import TourFilters from '@/components/TourFilters'
+import TourCard from '@/components/TourCard'
+import { withUniqueCardImages } from '@/lib/tourImages'
 import CTASection from '@/components/CTASection'
 import Icon from '@/components/Icon'
 import { client } from '@/lib/sanity'
@@ -33,11 +35,20 @@ const STYLES = [
   { title: 'Merzouga & Erg Chebbi', href: '/merzouga-erg-chebbi', image: '/images/image00012.jpeg' },
 ]
 
+// Number of days from a free-text duration like "3 Days / 2 Nights".
+function days(duration = '') {
+  const m = String(duration).match(/(\d+)\s*day/i)
+  return m ? parseInt(m[1], 10) : null
+}
+
 // Photos this page already shows (hero, style tiles, closing banner), so tour cards avoid them.
 const PAGE_IMAGES = ['/images/image00016.jpeg', '/images/image00021.jpeg', ...STYLES.map((s) => s.image)]
 
 export default async function ToursPage() {
-  const tours = await getTours()
+  // Cards are rendered here on the server; <TourFilters> only gets this small
+  // per-card summary and shows, hides and reorders the cards with CSS.
+  const tours = withUniqueCardImages(await getTours(), { exclude: PAGE_IMAGES })
+  const meta = tours.map((t) => ({ city: t.departureCity || '', days: days(t.duration), price: t.priceDouble || t.price || 0 }))
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Tours', url: '/tours' },
@@ -71,7 +82,17 @@ export default async function ToursPage() {
 
       <section className="section !pt-10">
         <div className="container-site">
-          <FilterableTours tours={tours} excludeImages={PAGE_IMAGES} />
+          <TourFilters meta={meta}>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {tours.map((tour, i) => (
+                // Cards past the first two skip layout and paint until scrolled
+                // near (content-visibility), keeping the 40-card page fast on phones.
+                <div key={tour._id} id={`tc-${i}`} className={i < 2 ? 'h-full' : 'h-full [content-visibility:auto] [contain-intrinsic-size:auto_1px_auto_480px]'}>
+                  <TourCard tour={tour} />
+                </div>
+              ))}
+            </div>
+          </TourFilters>
         </div>
       </section>
 

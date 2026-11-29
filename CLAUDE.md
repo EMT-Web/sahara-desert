@@ -73,7 +73,7 @@ The tours listing (`/tours`) and blog listing (`/blog`) pages use a deliberate s
 
 - The **page component** (server) fetches all data from Sanity / `blogPosts.js`, then renders…
 - A **`'use client'` child component** that owns interactive filter state:
-  - `FilterableTours` — filters by `departureCity`, sorts by price
+  - `TourFilters` — filters by `departureCity` and length, sorts by price or length. The `/tours` page renders every `TourCard` on the server and passes them as `children`, plus a small `meta` array (`{ city, days, price }` per card); `TourFilters` only renders the controls and shows, hides and reorders the server-rendered cards (ids `tc-<index>`) with a generated `<style>` block, so the 40 cards are never re-rendered on the client.
   - `FilterableBlog` — filters by category using the `categories` array exported from `src/data/blogPosts.js`
 
 Never fetch Sanity data inside these client components — they must receive pre-fetched data as props.
@@ -109,7 +109,7 @@ Tours have two route patterns:
 - `/tours/[slug]` — individual tour detail page (dynamic, from Sanity slug)
 - `/tours/[city]` — static city pages (`/tours/agadir`, `/tours/marrakech`, `/tours/fes`, `/tours/casablanca`, `/tours/errachidia`) using `toursByCityQuery` with a hardcoded `city` param
 
-**Tour pricing**: The `price` field is legacy — use the four room-type fields instead: `priceSingle`, `priceDouble`, `priceTriple`, `priceQuad` (all EUR, `€`, per person). Tour cards and `FilterableTours` sort by `priceDouble`. The detail page shows all four.
+**Tour pricing**: The `price` field is legacy — use the four room-type fields instead: `priceSingle`, `priceDouble`, `priceTriple`, `priceQuad` (all EUR, `€`, per person). Tour cards and `TourFilters` sort by `priceDouble`. The detail page shows all four.
 
 There is also a static `/privacy` page (`src/app/privacy/page.jsx`) and a custom 404 at `src/app/not-found.jsx`.
 
