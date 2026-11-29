@@ -114,8 +114,8 @@ export default function Navbar({ navigation, whatsapp }) {
             <Image
               src="/logo.png"
               alt="Visit Sahara Desert"
-              width={96}
-              height={95}
+              width={48}
+              height={48}
               priority
               className={`w-auto rounded-md transition-[height] duration-500 ${scrolled ? 'h-10' : 'h-11 lg:h-12'}`}
             />
