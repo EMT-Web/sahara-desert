@@ -65,11 +65,11 @@ export default function FilterableTours({ tours: rawTours, excludeImages = [] })
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Departure city">
             <button type="button" onClick={() => setActiveCity('all')} className={pill(activeCity === 'all')} aria-pressed={activeCity === 'all'}>
-              All cities <span className="opacity-60">{tours.length}</span>
+              All cities <span className={activeCity === 'all' ? 'text-white/75' : 'text-ink-500'}>{tours.length}</span>
             </button>
             {cities.map((city) => (
               <button key={city} type="button" onClick={() => setActiveCity(city)} className={pill(activeCity === city)} aria-pressed={activeCity === city}>
-                {capitalize(city)} <span className="opacity-60">{tours.filter((t) => t.departureCity === city).length}</span>
+                {capitalize(city)} <span className={activeCity === city ? 'text-white/75' : 'text-ink-500'}>{tours.filter((t) => t.departureCity === city).length}</span>
               </button>
             ))}
           </div>
@@ -96,9 +96,16 @@ export default function FilterableTours({ tours: rawTours, excludeImages = [] })
         </div>
       ) : (
         <>
+          <h2 className="sr-only">All tours</h2>
           <p className="mb-6 text-sm text-ink-500" aria-live="polite">Showing {filtered.length} of {tours.length} tours</p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((tour, i) => <TourCard key={tour._id} tour={tour} priority={i < 3} />)}
+            {/* Cards past the first rows skip layout and paint until scrolled near
+                (content-visibility), which keeps the 40-card page fast on phones. */}
+            {filtered.map((tour, i) => (
+              <div key={tour._id} className={i < 2 ? 'h-full' : 'h-full [content-visibility:auto] [contain-intrinsic-size:auto_480px]'}>
+                <TourCard tour={tour} />
+              </div>
+            ))}
           </div>
         </>
       )}

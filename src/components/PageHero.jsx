@@ -49,7 +49,7 @@ export default function PageHero({
           </nav>
         )}
         {eyebrow && <p className="eyebrow-light fade-up">{eyebrow}</p>}
-        <h1 className="heading-xl fade-up mt-3 max-w-4xl !text-white text-shadow" style={{ animationDelay: '80ms' }}>
+        <h1 className="heading-xl rise mt-3 max-w-4xl !text-white text-shadow">
           {title}
         </h1>
         {subtitle && (

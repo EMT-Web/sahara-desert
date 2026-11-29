@@ -29,6 +29,7 @@ export default function TourCard({ tour, priority = false }) {
           fill
           className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          quality={60}
           priority={priority}
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
