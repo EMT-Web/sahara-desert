@@ -154,6 +154,13 @@
 }
 .fade-up { animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* Transform-only entrance for LCP text: visible from the first paint. */
+@keyframes rise {
+  from { transform: translateY(10px); }
+  to   { transform: none; }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

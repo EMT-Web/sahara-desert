@@ -185,7 +185,7 @@ export default async function HomePage() {
                 data-reveal
                 style={{ '--reveal-delay': `${i * 90}ms` }}
               >
-                <Image src={e.image} alt={e.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" className="object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-[1.05]" />
+                <Image src={e.image} alt={e.alt} fill quality={65} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" className="object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-[1.05]" />
                 <span className="scrim-b absolute inset-0" />
                 <span className="relative p-6 text-white">
                   <span className="block font-serif text-2xl leading-tight">{e.title}</span>
