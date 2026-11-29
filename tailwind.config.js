@@ -41,7 +41,7 @@ module.exports = {
           800: '#2b2420',
           700: '#463c35',
           600: '#625650',
-          500: '#82766e',
+          500: '#746861', // AA (4.5:1+) on white, sand-50 and sand-100
         },
         // Sahara night sky: dark feature sections and the footer.
         night: {
