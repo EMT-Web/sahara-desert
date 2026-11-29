@@ -13,7 +13,7 @@ export default {
       name: 'role',
       title: 'Role/Title',
       type: 'string',
-      description: 'e.g., "Lead Guide", "Cultural Expert", "Musician Guide", "Adventurer", "Storyteller", "Thrill-seeker", "Culinary Enthusiast", "Community Connector"',
+      description: 'e.g., "Founder and Lead Guide", "Driver Guide", "Camel Guide", "Camp Host"',
     },
     {
       name: 'profileImage',
@@ -22,7 +22,7 @@ export default {
       options: {
         hotspot: true,
       },
-      validation: Rule => Rule.required(),
+      description: 'Optional. Without a photo the card shows the guide\'s initial.',
     },
     {
       name: 'bio',
@@ -44,6 +44,16 @@ export default {
       title: 'Years of Experience',
       type: 'string',
       description: 'e.g., "15 years", "Over 20 years"',
+    },
+    {
+      name: 'guestQuote',
+      title: 'Guest Quote',
+      type: 'object',
+      description: 'A short line from a real guest review about this guide (e.g. Tripadvisor).',
+      fields: [
+        { name: 'text', title: 'Quote', type: 'text', rows: 3 },
+        { name: 'author', title: 'Guest name', type: 'string', description: 'First name only, e.g. "Cortney"' },
+      ],
     },
     {
       name: 'specialties',
