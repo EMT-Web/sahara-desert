@@ -24,7 +24,6 @@ const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-serif',
   display: 'swap',
-  axes: ['opsz'],
   // Not preloaded: at ~68 KB it competed with the hero photo (the LCP image on
   // inner pages) for bandwidth on slow mobile connections. next/font's
   // size-adjusted fallback keeps the swap free of layout shift.
